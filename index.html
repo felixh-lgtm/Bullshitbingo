@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bullshitbingo – 5 Layout-Varianten</title>
+<title>Bullshitbingo Neujahrsansprache</title>
 <style>
   :root {
     --cell-size: min(22vw, 130px);
@@ -15,12 +15,33 @@
     text-align: center;
     margin: 0;
     padding: 20px;
+    overflow-x: hidden;
   }
 
   h1 {
     color: #222;
     font-size: 1.4rem;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
+  }
+
+  /* Bingo-Banner */
+  #bingo-banner {
+    display: none;
+    background: #198754;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 8px;
+    max-width: 340px;
+    margin: 10px auto 0;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    animation: popIn 0.3s ease-out;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
   }
 
   /* FESTES 4x4-Raster */
@@ -30,7 +51,7 @@
     grid-template-rows: repeat(4, var(--cell-size));
     gap: 8px;
     justify-content: center;
-    margin: 25px auto;
+    margin: 20px auto 25px;
   }
 
   .grid input[type="checkbox"] { display: none; }
@@ -43,12 +64,12 @@
     background: #fff;
     border: 2px solid #999;
     border-radius: 6px;
-    padding: 10px;
+    padding: 8px;
     cursor: pointer;
     user-select: none;
-    font-size: 0.9em;
+    font-size: 0.88em;
     line-height: 1.2em;
-    transition: background 0.25s, border-color 0.25s;
+    transition: background 0.25s, border-color 0.25s, transform 0.1s;
 
     white-space: normal;
     overflow-wrap: anywhere;
@@ -65,137 +86,217 @@
     color: #000;
   }
 
-  /* Layout A */
-  body.layoutA .grid label:nth-of-type(1) { order: 9; }
-  body.layoutA .grid label:nth-of-type(2) { order: 3; }
-  body.layoutA .grid label:nth-of-type(3) { order: 12; }
-  body.layoutA .grid label:nth-of-type(4) { order: 6; }
-  body.layoutA .grid label:nth-of-type(5) { order: 0; }
-  body.layoutA .grid label:nth-of-type(6) { order: 14; }
-  body.layoutA .grid label:nth-of-type(7) { order: 1; }
-  body.layoutA .grid label:nth-of-type(8) { order: 7; }
-  body.layoutA .grid label:nth-of-type(9) { order: 11; }
-  body.layoutA .grid label:nth-of-type(10){ order: 4; }
-  body.layoutA .grid label:nth-of-type(11){ order: 10; }
-  body.layoutA .grid label:nth-of-type(12){ order: 13; }
-  body.layoutA .grid label:nth-of-type(13){ order: 5; }
-  body.layoutA .grid label:nth-of-type(14){ order: 8; }
-  body.layoutA .grid label:nth-of-type(15){ order: 2; }
-  body.layoutA .grid label:nth-of-type(16){ order: 15; }
+  /* Gewinnreihe hervorheben */
+  .grid label.win {
+    background: #198754 !important;
+    border-color: #146c43 !important;
+    color: #fff !important;
+    transform: scale(1.03);
+  }
 
-  /* Layout B */
-  body.layoutB .grid label:nth-of-type(1) { order: 6; }
-  body.layoutB .grid label:nth-of-type(2) { order: 1; }
-  body.layoutB .grid label:nth-of-type(3) { order: 11; }
-  body.layoutB .grid label:nth-of-type(4) { order: 15; }
-  body.layoutB .grid label:nth-of-type(5) { order: 13; }
-  body.layoutB .grid label:nth-of-type(6) { order: 8; }
-  body.layoutB .grid label:nth-of-type(7) { order: 4; }
-  body.layoutB .grid label:nth-of-type(8) { order: 5; }
-  body.layoutB .grid label:nth-of-type(9) { order: 2; }
-  body.layoutB .grid label:nth-of-type(10){ order: 14; }
-  body.layoutB .grid label:nth-of-type(11){ order: 9; }
-  body.layoutB .grid label:nth-of-type(12){ order: 0; }
-  body.layoutB .grid label:nth-of-type(13){ order: 7; }
-  body.layoutB .grid label:nth-of-type(14){ order: 10; }
-  body.layoutB .grid label:nth-of-type(15){ order: 3; }
-  body.layoutB .grid label:nth-of-type(16){ order: 12; }
+  button {
+    background: #222;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
 
-  /* Layout C */
-  body.layoutC .grid label:nth-of-type(1) { order: 14; }
-  body.layoutC .grid label:nth-of-type(2) { order: 11; }
-  body.layoutC .grid label:nth-of-type(3) { order: 9; }
-  body.layoutC .grid label:nth-of-type(4) { order: 4; }
-  body.layoutC .grid label:nth-of-type(5) { order: 7; }
-  body.layoutC .grid label:nth-of-type(6) { order: 15; }
-  body.layoutC .grid label:nth-of-type(7) { order: 13; }
-  body.layoutC .grid label:nth-of-type(8) { order: 1; }
-  body.layoutC .grid label:nth-of-type(9) { order: 12; }
-  body.layoutC .grid label:nth-of-type(10){ order: 5; }
-  body.layoutC .grid label:nth-of-type(11){ order: 0; }
-  body.layoutC .grid label:nth-of-type(12){ order: 6; }
-  body.layoutC .grid label:nth-of-type(13){ order: 2; }
-  body.layoutC .grid label:nth-of-type(14){ order: 10; }
-  body.layoutC .grid label:nth-of-type(15){ order: 3; }
-  body.layoutC .grid label:nth-of-type(16){ order: 8; }
-
-  /* NEU: Layout D */
-  body.layoutD .grid label:nth-of-type(1) { order: 2; }
-  body.layoutD .grid label:nth-of-type(2) { order: 15; }
-  body.layoutD .grid label:nth-of-type(3) { order: 8; }
-  body.layoutD .grid label:nth-of-type(4) { order: 5; }
-  body.layoutD .grid label:nth-of-type(5) { order: 11; }
-  body.layoutD .grid label:nth-of-type(6) { order: 0; }
-  body.layoutD .grid label:nth-of-type(7) { order: 13; }
-  body.layoutD .grid label:nth-of-type(8) { order: 7; }
-  body.layoutD .grid label:nth-of-type(9) { order: 4; }
-  body.layoutD .grid label:nth-of-type(10){ order: 12; }
-  body.layoutD .grid label:nth-of-type(11){ order: 1; }
-  body.layoutD .grid label:nth-of-type(12){ order: 9; }
-  body.layoutD .grid label:nth-of-type(13){ order: 14; }
-  body.layoutD .grid label:nth-of-type(14){ order: 6; }
-  body.layoutD .grid label:nth-of-type(15){ order: 10; }
-  body.layoutD .grid label:nth-of-type(16){ order: 3; }
-
-  /* NEU: Layout E */
-  body.layoutE .grid label:nth-of-type(1) { order: 10; }
-  body.layoutE .grid label:nth-of-type(2) { order: 4; }
-  body.layoutE .grid label:nth-of-type(3) { order: 14; }
-  body.layoutE .grid label:nth-of-type(4) { order: 1; }
-  body.layoutE .grid label:nth-of-type(5) { order: 8; }
-  body.layoutE .grid label:nth-of-type(6) { order: 12; }
-  body.layoutE .grid label:nth-of-type(7) { order: 3; }
-  body.layoutE .grid label:nth-of-type(8) { order: 15; }
-  body.layoutE .grid label:nth-of-type(9) { order: 6; }
-  body.layoutE .grid label:nth-of-type(10){ order: 9; }
-  body.layoutE .grid label:nth-of-type(11){ order: 2; }
-  body.layoutE .grid label:nth-of-type(12){ order: 13; }
-  body.layoutE .grid label:nth-of-type(13){ order: 7; }
-  body.layoutE .grid label:nth-of-type(14){ order: 5; }
-  body.layoutE .grid label:nth-of-type(15){ order: 11; }
-  body.layoutE .grid label:nth-of-type(16){ order: 0; }
+  button:hover { background: #444; }
+  button:active { transform: scale(0.98); }
 
   footer {
-    margin-top: 15px;
+    margin-top: 20px;
     font-size: 0.9em;
     color: #555;
+  }
+
+  /* Konfetti-Leinwand */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
   }
 </style>
 </head>
 <body>
 
+<canvas id="confetti-canvas"></canvas>
+
 <h1><b>Bullshitbingo Neujahrsansprache</b></h1>
+<div id="bingo-banner">🎉 BINGO! 🎉</div>
 
-<script>
-  const layouts = ['layoutA', 'layoutB', 'layoutC', 'layoutD', 'layoutE'];
-  document.body.classList.add(layouts[Math.floor(Math.random() * layouts.length)]);
-</script>
+<form class="grid" id="bingo-grid">
+  <input type="checkbox" id="f1"><label for="f1"></label>
+  <input type="checkbox" id="f2"><label for="f2"></label>
+  <input type="checkbox" id="f3"><label for="f3"></label>
+  <input type="checkbox" id="f4"><label for="f4"></label>
 
-<form class="grid">
-  <input type="checkbox" id="f1"><label for="f1">Gemeinsamkeit</label>
-  <input type="checkbox" id="f2"><label for="f2">Herausforderung</label>
-  <input type="checkbox" id="f3"><label for="f3">Zusammenhalt</label>
-  <input type="checkbox" id="f4"><label for="f4">Verantwortung</label>
+  <input type="checkbox" id="f5"><label for="f5"></label>
+  <input type="checkbox" id="f6"><label for="f6"></label>
+  <input type="checkbox" id="f7"><label for="f7"></label>
+  <input type="checkbox" id="f8"><label for="f8"></label>
 
-  <input type="checkbox" id="f5"><label for="f5">Zukunft</label>
-  <input type="checkbox" id="f6"><label for="f6">Vertrauen</label>
-  <input type="checkbox" id="f7"><label for="f7">Solidarität</label>
-  <input type="checkbox" id="f8"><label for="f8">Demokratie</label>
+  <input type="checkbox" id="f9"><label for="f9"></label>
+  <input type="checkbox" id="f10"><label for="f10"></label>
+  <input type="checkbox" id="f11"><label for="f11"></label>
+  <input type="checkbox" id="f12"><label for="f12"></label>
 
-  <input type="checkbox" id="f9"><label for="f9">Gerechtigkeit</label>
-  <input type="checkbox" id="f10"><label for="f10">Fortschritt</label>
-  <input type="checkbox" id="f11"><label for="f11">Freiheit</label>
-  <input type="checkbox" id="f12"><label for="f12">Europa</label>
-
-  <input type="checkbox" id="f13"><label for="f13">Dankbarkeit</label>
-  <input type="checkbox" id="f14"><label for="f14">Hoffnung</label>
-  <input type="checkbox" id="f15"><label for="f15">Stärke</label>
-  <input type="checkbox" id="f16"><label for="f16">Mut</label>
+  <input type="checkbox" id="f13"><label for="f13"></label>
+  <input type="checkbox" id="f14"><label for="f14"></label>
+  <input type="checkbox" id="f15"><label for="f15"></label>
+  <input type="checkbox" id="f16"><label for="f16"></label>
 </form>
+
+<button type="button" onclick="mischen()">Mischen</button>
 
 <footer>
   <p>Bullshitbingo zur Neujahrsansprache des Bundeskanzlers der Bundesrepublik Deutschland Friedrich Merz</p>
 </footer>
+
+<script>
+  let bingoBereitsAusgeloest = false;
+
+  // Gesamtpool aus 26 Begriffen (16 Klassiker + 10 Begriffe aus 2026)
+  const begriffePool = new Array(
+    "Gemeinsamkeit", "Herausforderung", "Zusammenhalt", "Verantwortung",
+    "Zukunft", "Vertrauen", "Solidarität", "Demokratie",
+    "Gerechtigkeit", "Fortschritt", "Freiheit", "Europa",
+    "Dankbarkeit", "Hoffnung", "Stärke", "Mut",
+    "Wehrdienst", "Brandmauer", "Irankrieg", "Energiepreise",
+    "Rentenreform", "Infrastruktur", "Lieferketten", "Anpassungskrise",
+    "Mercosur", "Resilienz"
+  );
+
+  // Alle 10 Gewinnlinien im 4x4-Raster (Positionen 0 bis 15)
+  const gewinnLinien = [
+    new Array(0, 1, 2, 3),
+    new Array(4, 5, 6, 7),
+    new Array(8, 9, 10, 11),
+    new Array(12, 13, 14, 15),
+    new Array(0, 4, 8, 12),
+    new Array(1, 5, 9, 13),
+    new Array(2, 6, 10, 14),
+    new Array(3, 7, 11, 15),
+    new Array(0, 5, 10, 15),
+    new Array(3, 6, 9, 12)
+  ];
+
+  function pruefeBingo() {
+    const grid = document.getElementById('bingo-grid');
+    const inputs = Array.from(grid.querySelectorAll('input[type="checkbox"]'));
+    const labels = Array.from(grid.querySelectorAll('label'));
+    const banner = document.getElementById('bingo-banner');
+
+    labels.forEach(label => label.classList.remove('win'));
+
+    let hatBingo = false;
+
+    gewinnLinien.forEach(linie => {
+      if (linie.every(index => inputs[index].checked)) {
+        hatBingo = true;
+        linie.forEach(index => labels[index].classList.add('win'));
+      }
+    });
+
+    if (hatBingo) {
+      banner.style.display = 'block';
+      if (!bingoBereitsAusgeloest) {
+        bingoBereitsAusgeloest = true;
+        starteKonfetti();
+      }
+    } else {
+      banner.style.display = 'none';
+      bingoBereitsAusgeloest = false;
+    }
+  }
+
+  function mischen() {
+    const grid = document.getElementById('bingo-grid');
+    const banner = document.getElementById('bingo-banner');
+
+    bingoBereitsAusgeloest = false;
+    banner.style.display = 'none';
+
+    // Kopie des 26er-Pools erstellen und zufällig mischen
+    const gemischterPool = begriffePool.slice();
+    for (let i = gemischterPool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [gemischterPool[i], gemischterPool[j]] = [gemischterPool[j], gemischterPool[i]];
+    }
+
+    // Die ersten 16 Begriffe auf die Felder verteilen und Häkchen zurücksetzen
+    const inputs = grid.querySelectorAll('input[type="checkbox"]');
+    inputs.forEach((input, index) => {
+      input.checked = false;
+      const label = input.nextElementSibling;
+      label.classList.remove('win');
+      label.textContent = gemischterPool[index];
+    });
+  }
+
+  document.getElementById('bingo-grid').addEventListener('change', pruefeBingo);
+
+  function starteKonfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const farben = ['#ffcc00', '#198754', '#0d6efd', '#dc3545', '#fd7e14', '#6f42c1'];
+    const teilchen = [];
+
+    for (let i = 0; i < 140; i++) {
+      teilchen.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        farbe: farben[Math.floor(Math.random() * farben.length)],
+        geschwindigkeitY: Math.random() * 3 + 2.5,
+        geschwindigkeitX: Math.random() * 2 - 1,
+        winkel: Math.random() * 360,
+        drehung: Math.random() * 8 - 4
+      });
+    }
+
+    let frame = 0;
+    function animiere() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      teilchen.forEach(t => {
+        t.y += t.geschwindigkeitY;
+        t.x += t.geschwindigkeitX;
+        t.winkel += t.drehung;
+
+        ctx.save();
+        ctx.translate(t.x, t.y);
+        ctx.rotate((t.winkel * Math.PI) / 180);
+        ctx.fillStyle = t.farbe;
+        ctx.fillRect(-t.w / 2, -t.h / 2, t.w, t.h);
+        ctx.restore();
+      });
+
+      frame++;
+      if (frame < 180) {
+        requestAnimationFrame(animiere);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    animiere();
+  }
+
+  mischen();
+</script>
 
 </body>
 </html>
